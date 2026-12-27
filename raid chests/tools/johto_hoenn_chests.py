@@ -98,7 +98,7 @@ def main():
  for boss in PROFILES:
   cards=[]
   for rank,(grade,*_) in enumerate(GRADES):
-   path=OUT/boss/(grade.lower()+'.png');path.parent.mkdir(parents=True,exist_ok=True)
+   path=OUT/boss.replace('-', '_')/(grade.lower()+'.png');path.parent.mkdir(parents=True,exist_ok=True)
    img=design(boss,rank);img.save(path,optimize=True)
    data=base64.b64encode(path.read_bytes()).decode();cards.append(f'<figure><img alt="{boss} {grade}" src="data:image/png;base64,{data}"><figcaption>{grade}</figcaption></figure>')
   blocks.append(f'<section><h2>{boss.title().replace("-"," ")}</h2><div>'+''.join(cards)+'</div></section>')
